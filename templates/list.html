@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold text-secondary m-0">📝 게시글 목록</h3>
+        <a href="/write" class="btn btn-primary">새 글 작성</a>
+    </div>
+    
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th style="width: 10%">번호</th>
+                    <th style="width: 50%">제목</th>
+                    <th style="width: 20%">글쓴이</th>
+                    <th style="width: 20%">날짜</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for post in posts %}
+                <tr>
+                    <td><span class="badge bg-secondary">{{ post.idx }}</span></td>
+                    <td><a href="/view/{{ post.idx }}" class="text-decoration-none text-dark fw-semibold">{{ post.title }}</a></td>
+                    <td><span class="text-muted">{{ post.author }}</span></td>
+                    <td><small class="text-muted">{{ post.date.strftime('%Y-%m-%d') }}</small></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="4" class="text-center py-5 text-muted">등록된 게시글이 없습니다. 첫 글을 남겨보세요!</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}
